@@ -1,0 +1,18 @@
+{
+  "id": "mock~profile~noor",
+  "full_name": "Noor Zakaria",
+  "title": "Senior Full-Stack Engineer — Python (FastAPI) & React/TypeScript",
+  "description": "Senior full-stack engineer with 8+ years building production backends and frontends. I specialize in FastAPI/PostgreSQL services, React + TypeScript frontends, and AI integrations (Claude API, RAG pipelines). I care about clean architecture, tests, and shipping maintainable systems — not just closing tickets. Recent work: multi-tenant SaaS analytics backend, LLM email-triage agent, Stripe Connect marketplace payouts.",
+  "hourly_rate": 55,
+  "skills": [
+    "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript",
+    "LLM Integration", "RAG", "Stripe", "Docker", "AWS"
+  ],
+  "total_earnings": 148500,
+  "job_success_score": 98,
+  "raw": {
+    "location": "Remote",
+    "member_since": "2019-03-14",
+    "badges": ["Top Rated Plus"]
+  }
+}

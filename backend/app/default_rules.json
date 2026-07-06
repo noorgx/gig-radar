@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Client payment verified",
+    "field": "client.payment_verified",
+    "operator": "eq",
+    "value": true,
+    "weight": 20
+  },
+  {
+    "name": "Client spent over $10k",
+    "field": "client.total_spent",
+    "operator": "gt",
+    "value": 10000,
+    "weight": 15
+  },
+  {
+    "name": "Client rating ≥ 4.5",
+    "field": "client.avg_rating",
+    "operator": "gte",
+    "value": 4.5,
+    "weight": 10
+  },
+  {
+    "name": "Low competition (< 10 proposals)",
+    "field": "proposals_count",
+    "operator": "lt",
+    "value": 10,
+    "weight": 10
+  },
+  {
+    "name": "Hourly rate ≥ $40",
+    "field": "hourly_max",
+    "operator": "gte",
+    "value": 40,
+    "weight": 15
+  },
+  {
+    "name": "Detailed job description (> 500 chars)",
+    "field": "description_length",
+    "operator": "gt",
+    "value": 500,
+    "weight": 5
+  },
+  {
+    "name": "Experienced client (> 5 hires)",
+    "field": "client.total_hires",
+    "operator": "gt",
+    "value": 5,
+    "weight": 10
+  },
+  {
+    "name": "Expert level job",
+    "field": "experience_level",
+    "operator": "eq",
+    "value": "Expert",
+    "weight": 5
+  },
+  {
+    "name": "Fixed budget ≥ $1000",
+    "field": "budget",
+    "operator": "gte",
+    "value": 1000,
+    "weight": 10
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mock~c001",
+    "title": "SaaS analytics backend (FastAPI)",
+    "status": "active",
+    "client_name": "Brightpath Analytics LLC",
+    "contract_type": "hourly",
+    "rate": 55,
+    "budget": null,
+    "started_at": "2026-02-10T00:00:00Z",
+    "ended_at": null,
+    "total_charged": 28400
+  },
+  {
+    "id": "mock~c002",
+    "title": "LLM email triage agent",
+    "status": "active",
+    "client_name": "Harbor Support Ltd",
+    "contract_type": "fixed",
+    "rate": null,
+    "budget": 9000,
+    "started_at": "2026-05-22T00:00:00Z",
+    "ended_at": null,
+    "total_charged": 4500
+  },
+  {
+    "id": "mock~c003",
+    "title": "Stripe Connect integration for tutor marketplace",
+    "status": "ended",
+    "client_name": "TutorLink",
+    "contract_type": "fixed",
+    "rate": null,
+    "budget": 6000,
+    "started_at": "2025-11-03T00:00:00Z",
+    "ended_at": "2026-01-28T00:00:00Z",
+    "total_charged": 6000
+  },
+  {
+    "id": "mock~c004",
+    "title": "React dashboard for logistics ops",
+    "status": "ended",
+    "client_name": "NordFreight GmbH",
+    "contract_type": "hourly",
+    "rate": 48,
+    "budget": null,
+    "started_at": "2025-06-15T00:00:00Z",
+    "ended_at": "2025-10-30T00:00:00Z",
+    "total_charged": 21800
+  },
+  {
+    "id": "mock~c005",
+    "title": "Data pipeline: supplier feeds to warehouse",
+    "status": "ended",
+    "client_name": "Vanto Retail BV",
+    "contract_type": "hourly",
+    "rate": 50,
+    "budget": null,
+    "started_at": "2025-01-20T00:00:00Z",
+    "ended_at": "2025-05-30T00:00:00Z",
+    "total_charged": 34200
+  },
+  {
+    "id": "mock~c006",
+    "title": "Chrome extension MVP (AI summaries)",
+    "status": "paused",
+    "client_name": "ReadLater Inc",
+    "contract_type": "fixed",
+    "rate": null,
+    "budget": 2500,
+    "started_at": "2026-04-05T00:00:00Z",
+    "ended_at": null,
+    "total_charged": 1250
+  }
+]
