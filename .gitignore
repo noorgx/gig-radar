@@ -20,3 +20,6 @@ backend/data/
 .codegraphcontext/
 .code-review-graph/
 .mempalace/
+
+# Verification artifacts
+.playwright-mcp/

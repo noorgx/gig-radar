@@ -1,10 +1,21 @@
-from datetime import datetime
+﻿from datetime import datetime, timezone
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_serializer
 
 
-class ClientOut(BaseModel):
+class ApiModel(BaseModel):
+    """DB datetimes are naive UTC (SQLite drops tzinfo); stamp them as UTC on the way
+    out so clients never misparse them as local time."""
+
+    @field_serializer("*", when_used="json")
+    def _naive_datetimes_are_utc(self, value: Any, _info):
+        if isinstance(value, datetime) and value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
+
+
+class ClientOut(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     country: str | None = None
@@ -17,14 +28,14 @@ class ClientOut(BaseModel):
     reviews_count: int | None = None
 
 
-class RuleResult(BaseModel):
+class RuleResult(ApiModel):
     rule_id: int
     name: str
     matched: bool
     weight: int
 
 
-class JobOut(BaseModel):
+class JobOut(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
@@ -51,12 +62,12 @@ class JobOut(BaseModel):
     breakdown: list[RuleResult] = []
 
 
-class JobListOut(BaseModel):
+class JobListOut(ApiModel):
     total: int
     items: list[JobOut]
 
 
-class ProfileOut(BaseModel):
+class ProfileOut(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
@@ -71,7 +82,7 @@ class ProfileOut(BaseModel):
     synced_at: datetime
 
 
-class ContractOut(BaseModel):
+class ContractOut(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
@@ -87,7 +98,7 @@ class ContractOut(BaseModel):
     synced_at: datetime
 
 
-class SavedSearchIn(BaseModel):
+class SavedSearchIn(ApiModel):
     name: str
     query: str = ""
     filters: dict | None = None
@@ -101,7 +112,7 @@ class SavedSearchOut(SavedSearchIn):
     created_at: datetime
 
 
-class RuleIn(BaseModel):
+class RuleIn(ApiModel):
     name: str
     field: str
     operator: str
@@ -116,7 +127,7 @@ class RuleOut(RuleIn):
     id: int
 
 
-class SyncRunOut(BaseModel):
+class SyncRunOut(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -127,7 +138,8 @@ class SyncRunOut(BaseModel):
     error: str | None = None
 
 
-class AuthStatusOut(BaseModel):
+class AuthStatusOut(ApiModel):
     mode: str  # "mock" | "api"
     has_credentials: bool
     connected: bool
+
